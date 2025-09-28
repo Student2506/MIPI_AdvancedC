@@ -177,7 +177,12 @@ void goTail(struct snake_t *head) {
 //========================================================================
 // Проверка того, является ли какое-то из зерен съеденным,
 _Bool haveEat(struct snake_t *head, struct food f[]) {
-  //...нужно написать код...//
+  for (int i = 0; i < MAX_FOOD_SIZE; i++) {
+    if (head->x == food[i].x && head->y == food[i].y) {
+      food[i].enable = false;
+      return true;
+    }
+  }
   return 0;
 }
 
