@@ -190,9 +190,7 @@ _Bool haveEat(struct snake_t *head, struct food f[]) {
  Увеличение хвоста на 1 элемент
  */
 
-void addTail(struct snake_t *head) {
-  //...нужно написать код...//
-}
+void addTail(struct snake_t *head) { head->tsize++; }
 //========================================================================
 
 int main() {
