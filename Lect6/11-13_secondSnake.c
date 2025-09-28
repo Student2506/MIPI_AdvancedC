@@ -1,5 +1,5 @@
+#include <curses.h>
 #include <inttypes.h>
-#include <ncurses/curses.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -83,6 +83,7 @@ void setColor(int objectType) {
     break;
   }
 }
+
 void initFood(struct food f[], size_t size) {
   struct food init = {0, 0, 0, 0, 0};
   for (size_t i = 0; i < size; i++) {
@@ -287,7 +288,6 @@ int main() {
   curs_set(FALSE);      // Отключаем курсор
   mvprintw(0, 0, "Use arrows for control. Press 'F10' for EXIT");
   timeout(0); // Отключаем таймаут после нажатия клавиши в цикле
-
   initFood(food, MAX_FOOD_SIZE);
   putFood(food, SEED_NUMBER); // Кладем зерна
   int key_pressed = 0;
