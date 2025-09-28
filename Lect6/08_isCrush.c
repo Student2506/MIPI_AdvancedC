@@ -214,10 +214,25 @@ void update(struct snake_t *head, struct food f[], const int32_t key) {
 }
 //========================================================================
 
-_Bool isCrush(snake_t *snake) {
-  //...нужно написать код...//
-  return 0;
+// _Bool isCrush(snake_t * snake)
+// {
+//     //...нужно написать код...//
+//     return 0;
+// }
+bool isCrush(snake_t *snake) {
+#ifdef DEBUG
+  printf("HEAD X: %d, Y: %d\n", head->x, head->y);
+  for (size_t i = 0; i < head->tsize; i++)
+    printf("TAIL: %d %d\n", head->tail[i].x, head->tail[i].y);
+#endif
+  for (size_t i = 3; i < snake->tsize; i++) {
+    if (snake->x == snake->tail[i].x && snake->y == snake->tail[i].y) {
+      return TRUE;
+    }
+  }
+  return FALSE;
 }
+
 
 int main() {
   snake_t *snake = (snake_t *)malloc(sizeof(snake_t));
